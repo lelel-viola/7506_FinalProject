@@ -1,0 +1,217 @@
+{
+  "status": "success",
+  "parameters": {
+    "archive": "C:\\Users\\76803\\Desktop\\7506_final\\CAIL2018_ALL_DATA.zip",
+    "train": null,
+    "valid": null,
+    "test": null,
+    "custom_file": null,
+    "custom_split": false,
+    "archive_profile": "large",
+    "dev_from_train": true,
+    "output": "C:\\Users\\76803\\Desktop\\7506_final\\outputs\\expanded",
+    "target": "盗窃",
+    "seed": 42,
+    "min_months": 1,
+    "max_months": 120,
+    "min_chars": 100,
+    "max_chars": 3000,
+    "dev_size": 200,
+    "test_size": 2000,
+    "reference_size": 6080,
+    "scan_limit": 500000,
+    "candidate_limit": 10000,
+    "batch_size": 64,
+    "max_features": 120000,
+    "ngram_min": 3,
+    "ngram_max": 5,
+    "top_k": 2,
+    "train_scan_limit": null,
+    "train_candidate_limit": null,
+    "valid_scan_limit": null,
+    "valid_candidate_limit": null,
+    "test_scan_limit": null,
+    "test_candidate_limit": null,
+    "near_threshold": 0.9,
+    "smoke": false,
+    "allow_smaller": false
+  },
+  "versions": {
+    "python": "3.12.14 | packaged by Anaconda, Inc. | (main, Aug 27 2026, 14:37:13) [MSC v.1942 64 bit (AMD64)]",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "sklearn": "1.6.1"
+  },
+  "official_readme": "https://github.com/thunlp/CAIL/blob/master/README.md",
+  "sources": [
+    {
+      "split": "train",
+      "path": "C:\\Users\\76803\\Desktop\\7506_final\\CAIL2018_ALL_DATA.zip",
+      "file_bytes": 984551626,
+      "seed_offset": 0,
+      "scan_limit": 500000,
+      "candidate_limit": 10000,
+      "member": "final_all_data/first_stage/train.json",
+      "scanned": 500000,
+      "scan_limit_reached": true,
+      "qualified_in_scan": 202164,
+      "retained_candidates": 10000,
+      "reservoir_discarded": 192164,
+      "exclusions_first_reason": {
+        "uncertain_sentence_review": 62938,
+        "imprisonment_out_of_range": 18502,
+        "not_single_target_accusation": 209786,
+        "fact_too_short": 5864,
+        "fact_too_long": 512,
+        "current_judgment_leakage": 134,
+        "death_life_not_explicit_false": 100
+      },
+      "candidate_term_distribution": {
+        "1-6": 4471,
+        "7-12": 3966,
+        "13-36": 1283,
+        "37-60": 200,
+        "61-120": 80
+      },
+      "seconds": 45.37378049999825
+    },
+    {
+      "split": "test",
+      "path": "C:\\Users\\76803\\Desktop\\7506_final\\CAIL2018_ALL_DATA.zip",
+      "file_bytes": 984551626,
+      "seed_offset": 1,
+      "scan_limit": 500000,
+      "candidate_limit": 10000,
+      "member": "final_all_data/first_stage/test.json",
+      "scanned": 217016,
+      "scan_limit_reached": false,
+      "qualified_in_scan": 30086,
+      "retained_candidates": 10000,
+      "reservoir_discarded": 20086,
+      "exclusions_first_reason": {
+        "not_single_target_accusation": 173849,
+        "imprisonment_out_of_range": 2784,
+        "uncertain_sentence_review": 9315,
+        "fact_too_short": 872,
+        "death_life_not_explicit_false": 20,
+        "current_judgment_leakage": 21,
+        "fact_too_long": 69
+      },
+      "candidate_term_distribution": {
+        "1-6": 4440,
+        "7-12": 3917,
+        "13-36": 1359,
+        "37-60": 207,
+        "61-120": 77
+      },
+      "seconds": 17.270210200018482
+    }
+  ],
+  "stage_seconds": {
+    "deduplication": 127.62082550002378,
+    "retrieval": 44.862818900001,
+    "validation": 21.274071699997876
+  },
+  "limitations": [
+    "仅为研究操作性筛选；刑期字段不能严格排除全部拘役、缓刑等差异。",
+    "仅在每来源扫描上限内做 reservoir 抽样，不是全量均匀抽样。",
+    "去重和冲突检查仅覆盖有界合格候选池，未保留记录的冲突不可保证发现。",
+    "字符 n-gram TF-IDF 与阈值不能保证发现所有同案不同写法；固定候选空间用于最终近重复验证。",
+    "裁判结论检测为启发式；不确定记录隔离到人工检查清单，历史判罚规则仍可能误判。"
+  ],
+  "split_provenance": "Large official first_stage train/test; explicit derived dev from train, independent reference_pool",
+  "reference_size_policy": "reference_pool is capped at requested size; fewer available references are allowed, zero requires --allow-smaller",
+  "deduplication": {
+    "exact_cross_official_split": 64,
+    "exact_duplicates_removed": 26,
+    "near_duplicates_removed": 9,
+    "near_cross_official_removed": 28,
+    "near_edges": 23,
+    "near_groups": 23,
+    "tfidf_features": 120000,
+    "remaining_candidates": 19873
+  },
+  "available_after_dedup": {
+    "train": 9937,
+    "test": 9936
+  },
+  "candidate_distribution_after_dedup": {
+    "train": {
+      "1-6": 4447,
+      "7-12": 3936,
+      "13-36": 1275,
+      "37-60": 200,
+      "61-120": 79
+    },
+    "test": {
+      "1-6": 4417,
+      "7-12": 3888,
+      "13-36": 1349,
+      "37-60": 205,
+      "61-120": 77
+    }
+  },
+  "available_by_destination": {
+    "dev": 9937,
+    "test": 9936,
+    "reference_pool": 9937
+  },
+  "final_sizes": {
+    "dev": 200,
+    "test": 2000,
+    "reference_pool": 6080
+  },
+  "final_term_distribution": {
+    "dev": {
+      "1-6": 89,
+      "7-12": 79,
+      "13-36": 26,
+      "37-60": 4,
+      "61-120": 2
+    },
+    "test": {
+      "1-6": 889,
+      "7-12": 783,
+      "13-36": 272,
+      "37-60": 41,
+      "61-120": 15
+    },
+    "reference_pool": {
+      "1-6": 2721,
+      "7-12": 2409,
+      "13-36": 780,
+      "37-60": 122,
+      "61-120": 48
+    }
+  },
+  "matching": {
+    "dev": {
+      "queries": 200,
+      "shortfall_queries": 0,
+      "reasons": {},
+      "matched_count_distribution": {
+        "2": 200
+      }
+    },
+    "test": {
+      "queries": 2000,
+      "shortfall_queries": 0,
+      "reasons": {},
+      "matched_count_distribution": {
+        "2": 2000
+      }
+    }
+  },
+  "validation": {
+    "json_readable": true,
+    "unique_ids": true,
+    "inputs_have_only_case_id_fact": true,
+    "labels_aligned": true,
+    "cross_set_id_intersection": 0,
+    "cross_set_text_hash_intersection": 0,
+    "cross_set_near_duplicate_edges": 0,
+    "references_only_in_pool": true,
+    "near_check_space": "TF-IDF fitted on bounded candidates before splitting"
+  },
+  "total_seconds": 257.0651663999888
+}

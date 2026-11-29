@@ -1,0 +1,1 @@
+{"body": "Bad Request", "endpoint": "https://api.deepseek.com/models", "generation_requests": 0, "headers": {"Content-Type": "text/plain", "Server": "openresty"}, "http_status": 400, "proxy_hosts": {"http": "127.0.0.1", "https": "127.0.0.1"}, "route": "system_proxy", "status": "http_error"}

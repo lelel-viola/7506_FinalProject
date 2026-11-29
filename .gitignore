@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.uv-cache/
+.python/
+*.zip
+!/CAIL2018_ALL_DATA.zip
+.env
+.env.*
+!.env.example
+*.tmp
+runner.lock

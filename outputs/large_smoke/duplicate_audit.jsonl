@@ -1,0 +1,81 @@
+{"reason": "exact_cross_official_split", "case_ids": ["cail_0831081f89bc0831aa15cbe7", "cail_6085db8a992c650f96ac1402"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_0c3815bcaa1bb95cebf411e2", "cail_6cdaf6dae4dbd63889d57861"]}
+{"reason": "exact_duplicates", "kept": "cail_0cdde27efed2d838cfd10cd7", "removed": ["cail_d84dd52e300bae7266e903cb"]}
+{"reason": "exact_duplicates", "kept": "cail_0e183161839b4c36f1e282f1", "removed": ["cail_9e4f5ecee9790f1eb99cbaf1"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_180aedc9ad45812519a9726a", "cail_b5c926d48cda02b079ca2375"]}
+{"reason": "exact_duplicates", "kept": "cail_1ac2055306d23edf8accb976", "removed": ["cail_772f102acac4bb7cabc06395"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_1fc3e317ebbde47b22f99e7c", "cail_d3a8e9de4b27db8e7235eca9"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_241db8d8156bc52faa8a44c6", "cail_38bccec930d2217108cd0813"]}
+{"reason": "exact_duplicates", "kept": "cail_292ad43d36954b16bea714dd", "removed": ["cail_512365b949417764d81411ea"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_30d885c830f329ace4e5e34f", "cail_b4074408c613569fe5a8f07c"]}
+{"reason": "exact_duplicates", "kept": "cail_33dbd206b0e516c9282b6510", "removed": ["cail_da5870a7940191a2225ac52f"]}
+{"reason": "exact_duplicates", "kept": "cail_3c32f48a465700a04139135d", "removed": ["cail_ef2937c3a10aa18d11ebfd1f"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_4215db378703f3a28abe148b", "cail_15f31c9090f50adbf5c45ae8"]}
+{"reason": "exact_duplicates", "kept": "cail_4a604d22b6ba3b476b619da6", "removed": ["cail_e301da63b2cdd5b0545e97a4"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_4c58401a076b3d56764248fc", "cail_e9858a9c373a863cecc440bb"]}
+{"reason": "exact_duplicates", "kept": "cail_4c7ac7eb659bd7b5caf94ab6", "removed": ["cail_963ce58f75babeb7864b9f39"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_563dd68e7fd5e51bdfcd086e", "cail_89a744579d3f3d57b2459d05"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_5e06ed3cfa41a70a576e8b22", "cail_f8c94ecdc0720bedf4b7f605"]}
+{"reason": "exact_duplicates", "kept": "cail_62384400c4dcf5f5188f6aa2", "removed": ["cail_dccafe89605f6b59596e4861"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_71be59f0e6a02565aa702112", "cail_31db140b31092b6b1d9894c9"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_7ec5b4a5839d59b101550d0a", "cail_596d932e56f5b754a7864dd1"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_87241cd979d9ddfaee677148", "cail_3c46aa222f0183fae32e1154"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_8d47e3b0bff5b11c543e5ca4", "cail_e6cd1da91f5413ec1b4b65a6"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_904ae3265eb3dddc3263b530", "cail_d30b347c623a39a0c67d9fd6"]}
+{"reason": "exact_duplicates", "kept": "cail_92072876e802c7511bbb22b1", "removed": ["cail_f62c369559a0d5486bc9cdde"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_94d3a630546329dc7d3904b2", "cail_fb86ec508067149ad0c0d5ef"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_954610c1a47a43a1fedf1a50", "cail_4e9fcda9ea8b063f18f1ca6d"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_99a31446393681093c45a726", "cail_596890a49e3298fdf5e00889"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_9aa20796529f6941bc2f97d3", "cail_8f983900c53fc8191b22572e"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_9f436dc31938b9883ac593af", "cail_5c1bdc784532bfdef457c8b7"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_a0ff9831059daa52f57f7ccb", "cail_ac3fe2f9acaebeff2b3b9b34"]}
+{"reason": "exact_duplicates", "kept": "cail_a1ea2fa287f0e8a20d8cc707", "removed": ["cail_f756314de61b6420d82b52d5"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_a5219235568722586bed00ec", "cail_fadeb4cdab711fc5680ab6b9"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_a5bec966a9d50feddb3f509f", "cail_0d4b3076bd2d70615d240a5a"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_bd376d0c173ee7b09ae77ac2", "cail_99c94f211a01504c79e8ddf7"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_be5a9427d419b44dd722a8e1", "cail_7198309599c23c891d95a91a"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_be85b909765e76009e85c315", "cail_76fc3379982eccc2238967b8"]}
+{"reason": "exact_duplicates", "kept": "cail_c1ccae0108b6454b8e377e04", "removed": ["cail_f4990ad6f88441ab111f29f4"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_c4138fc692adff8c3e0892d8", "cail_9063991ce87a6638dae630eb"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_ce3f98f42f721dda83420773", "cail_bdf22705b33c939d11819331"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_e43fef719b4f079bfc108128", "cail_5a0b94bac7bfc7f8a8dcfaaf"]}
+{"reason": "exact_duplicates", "kept": "cail_e5cba33339ea700f90c73113", "removed": ["cail_fcfd3fc30180a4573ce88684"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_eb84d512677a8f0a7e4b085e", "cail_77e5d16a1ae34b506418cc99"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_ef818e4d8573bc54e09ac1c1", "cail_c9912186916676263f819b4c"]}
+{"reason": "exact_cross_official_split", "case_ids": ["cail_fad2cb446e8c3cf78643b9c2", "cail_5f7685ceccbfb90f3589f246"]}
+{"reason": "exact_duplicates", "kept": "cail_00139fe19e215323d206974e", "removed": ["cail_ebce6c9aad5d65e9207ca52f"]}
+{"reason": "exact_duplicates", "kept": "cail_008b427711f3cd701f387723", "removed": ["cail_68e7adb1b8d7551cf097bc58"]}
+{"reason": "exact_duplicates", "kept": "cail_056bb8e95ae6def8b725535d", "removed": ["cail_31d0cc612cacb344311c6029"]}
+{"reason": "exact_duplicates", "kept": "cail_26323dc8600b0c546ab3ed50", "removed": ["cail_ea1e5eca55ecb5487e0f8d67"]}
+{"reason": "exact_duplicates", "kept": "cail_32dace3e92f89fd9fbae9424", "removed": ["cail_7cf30989e59456197d3243fc"]}
+{"reason": "exact_duplicates", "kept": "cail_33a2eee3d3da0d2dbb1e8c17", "removed": ["cail_4766a350a1f53812b212868c"]}
+{"reason": "exact_duplicates", "kept": "cail_37bbf5ff47abb2ddc9647afb", "removed": ["cail_41b5a0f00c7605d4620234c5"]}
+{"reason": "exact_duplicates", "kept": "cail_45ee0f773643bd76afb2a517", "removed": ["cail_739781addee74e32aa8565da"]}
+{"reason": "exact_duplicates", "kept": "cail_5090081556744f846045b936", "removed": ["cail_8619cc7d1930b179fba3c51d"]}
+{"reason": "exact_duplicates", "kept": "cail_6f879d5faacdc1b72835ba86", "removed": ["cail_ae8098b34029b8dd74f50571"]}
+{"reason": "exact_duplicates", "kept": "cail_82ada0f2128d004f549ea0d9", "removed": ["cail_b407cc93a3cd18c4299469f2"]}
+{"reason": "exact_duplicates", "kept": "cail_9a3a42517c9506555d9f679a", "removed": ["cail_e8352019726418fe0634b245"]}
+{"reason": "exact_duplicates", "kept": "cail_9bea49d65347a237231baafa", "removed": ["cail_9d6f3a6127a0fa58e05eea0a"]}
+{"reason": "near_cross_official_group", "case_ids": ["cail_0094690270f0d956490343ad", "cail_1e998bce038cd1bb05102fff"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_035041eddafff8eee38eecf3", "cail_add93b7298f3498727277e55"], "kept": null}
+{"reason": "near_group_keep_one", "case_ids": ["cail_036d14dfa735959f718dd727", "cail_9cc259672a2722f40ac732de"], "kept": "cail_036d14dfa735959f718dd727"}
+{"reason": "near_cross_official_group", "case_ids": ["cail_08ecdb7c74fa9fa9d857c313", "cail_0d21328216e9802b0d838ae5"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_0a1d357a4d3deac78961e606", "cail_5b18c488dae7f7244ed5ed5d"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_2981062e48f704837ce0486e", "cail_ca2743e3e09cd211c2feb099"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_3447c83b114d699dda651b5d", "cail_f5b9c3b78f6c078ec45684e4"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_3914b24682484f8c01414d70", "cail_5279c3e34a56abdc00c35ffd"], "kept": null}
+{"reason": "near_group_keep_one", "case_ids": ["cail_4f6dfdf6553d949027131009", "cail_e9cd4f926e74b97d20a14554"], "kept": "cail_4f6dfdf6553d949027131009"}
+{"reason": "near_group_keep_one", "case_ids": ["cail_502f38d44d980b95f8599a54", "cail_bd1b93fc1498f258d5994be8"], "kept": "cail_502f38d44d980b95f8599a54"}
+{"reason": "near_group_keep_one", "case_ids": ["cail_92c4c1f42a64947f2c436528", "cail_d18f2f380b1c9340bea1bfd7"], "kept": "cail_92c4c1f42a64947f2c436528"}
+{"reason": "near_cross_official_group", "case_ids": ["cail_990369b05f6a959d61893bf8", "cail_fcc5d9622cb7090d33f64cd1"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_b5bdb7d000eace9eebd988f3", "cail_597eb0230321fe9ac81b9a33"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_d815c6953a3eed72c4d3bdfb", "cail_4c44d8c9f7dc2a1aa74d8ef6"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_d856380df515b55b12103a20", "cail_7d011d2e709260b8e0b47d78"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_f40c8b8ede06389f2e352fd2", "cail_866b0f63bac090ebcd465b7a"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_f5bf5291fe948bc953fc1cba", "cail_50b15d7e6a2562c630556d09"], "kept": null}
+{"reason": "near_cross_official_group", "case_ids": ["cail_fc2d83549a298914d65651ee", "cail_d8d4f2c240dc9bcb3344f2da"], "kept": null}
+{"reason": "near_group_keep_one", "case_ids": ["cail_088a3772d59c7d4fefd37cf0", "cail_3c2cde7efdef630efd40e344"], "kept": "cail_088a3772d59c7d4fefd37cf0"}
+{"reason": "near_group_keep_one", "case_ids": ["cail_2a269284506be47cf9e788dd", "cail_30acf7e4080fc22a3c37e179"], "kept": "cail_2a269284506be47cf9e788dd"}
+{"reason": "near_group_keep_one", "case_ids": ["cail_7200e3c05dcaac56d0a01155", "cail_b3e3c225471bc51696f1a243"], "kept": "cail_7200e3c05dcaac56d0a01155"}
+{"reason": "near_group_keep_one", "case_ids": ["cail_7aef0cdd4158da6402bf0c38", "cail_c9b5a6a3e329051090f95ac6"], "kept": "cail_7aef0cdd4158da6402bf0c38"}
+{"reason": "near_group_keep_one", "case_ids": ["cail_b2cbfac8480cec67496f9321", "cail_e9c010729633ac3d2706c5c5"], "kept": "cail_b2cbfac8480cec67496f9321"}
