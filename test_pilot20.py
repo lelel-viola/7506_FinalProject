@@ -133,6 +133,48 @@ class PilotTests(unittest.TestCase):
             self.assertTrue(all(read_json(path)['status']=='success' for path in responses))
             self.assertIn('could not update run_status.json',stderr.getvalue())
 
+    def test_atomic_save_retries_replacement_after_permission_error(self):
+        with scratch() as out:
+            path = out/'result.json'
+            replace = os.replace
+            locked = iter((True,True,False))
+
+            def replace_after_unlock(source,destination):
+                if next(locked):
+                    raise PermissionError('locked')
+                replace(source,destination)
+
+            with patch('pilot20.os.replace',side_effect=replace_after_unlock) as mock_replace, patch('pilot20.time.sleep'):
+                save(path,{'status':'success'})
+                self.assertEqual(mock_replace.call_count,3)
+            self.assertEqual(read_json(path),{'status':'success'})
+            self.assertFalse(path.with_suffix('.json.tmp').exists())
+
+    def test_resume_recovers_verified_response_before_sending(self):
+        with scratch() as out:
+            item = build_request({'case_id':'a','fact':'案情'},[],[],'fact_only','mock-model')
+            save(out/'manifest.json',{'requests_hash':sha([item])})
+            (out/'requests.jsonl').write_text(json.dumps(item)+'\n',encoding='utf-8')
+            responses = out/'responses'
+            responses.mkdir()
+            path = responses/(sha(['a','mock-model','fact_only'])+'.json')
+            temp = path.with_suffix('.json.tmp')
+            identity = {field:item[field] for field in ('case_id','model','experiment','request_hash')}
+            save(path,{**identity,'status':'in_flight','pred_months':None,'attempts':[]})
+            raw = {'model':'mock-model','choices':[{'finish_reason':'stop','message':{'content':'{"pred_months":12}'}}]}
+            successful = {**identity,'status':'success','pred_months':12,
+                          'attempts':[{'http_status':200,'raw_response':json.dumps(raw)}]}
+            with patch.dict(os.environ,{'DEEPSEEK_API_KEY':'mock-key'}), patch('urllib.request.urlopen') as call:
+                save(temp,{**successful,'pred_months':11})
+                with self.assertRaises(SystemExit):
+                    execute(out,1,60,0,expected_requests=1,expected_model='mock-model')
+                self.assertEqual(read_json(path)['status'],'in_flight')
+                save(temp,successful)
+                execute(out,1,60,0,expected_requests=1,expected_model='mock-model')
+                call.assert_not_called()
+            self.assertEqual(read_json(path),successful)
+            self.assertFalse(temp.exists())
+
 
 if __name__ == '__main__':
     unittest.main()

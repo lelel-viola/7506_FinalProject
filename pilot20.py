@@ -36,24 +36,31 @@ def sha(value):
     return hashlib.sha256(encoded(value).encode('utf-8')).hexdigest()
 
 
+def replace_with_retry(temp, path):
+    # Windows can briefly deny replacement while another process is reading the file.
+    for delay in (0.05, 0.2, 0.5, 1.0, 2.0, None):
+        try:
+            os.replace(temp, path)
+            return
+        except PermissionError:
+            if delay is None:
+                raise
+            time.sleep(delay)
+
+
 def save(path, value):
     path = Path(path)
     temp = path.with_suffix(path.suffix + '.tmp')
     temp.write_text(encoded(value) + '\n', encoding='utf-8')
-    os.replace(temp, path)
+    replace_with_retry(temp, path)
 
 
 def save_run_status(output, value):
     # Status is informational. The response files are required for safe resume.
-    for delay in (0.05, 0.2, None):
-        try:
-            save(output / 'run_status.json', value)
-            return
-        except OSError as exc:
-            if delay is None or not isinstance(exc, PermissionError):
-                print(f'Warning: could not update run_status.json: {exc}', file=sys.stderr, flush=True)
-                return
-            time.sleep(delay)
+    try:
+        save(output / 'run_status.json', value)
+    except OSError as exc:
+        print(f'Warning: could not update run_status.json: {exc}', file=sys.stderr, flush=True)
 
 
 def file_hash(path):
@@ -165,6 +172,37 @@ def parse_prediction(response):
     return value
 
 
+def restore_saved_response(path, item, previous, expected_model=None):
+    """Publish a verified successful response left by an interrupted atomic save."""
+    if previous['status'] not in ('in_flight','uncertain'):
+        return None
+    temp = path.with_suffix(path.suffix + '.tmp')
+    try:
+        recovered = read_json(temp)
+        if not isinstance(recovered,dict) or recovered.get('status') != 'success':
+            return None
+        identity = ('case_id','model','experiment','request_hash')
+        if any(record.get(field) != item[field] for record in (previous,recovered) for field in identity):
+            return None
+        earlier = previous['attempts']
+        attempts = recovered['attempts']
+        if not isinstance(attempts,list) or len(attempts) != len(earlier)+1 or attempts[:-1] != earlier:
+            return None
+        attempt = attempts[-1]
+        if attempt['http_status'] != 200:
+            return None
+        raw = json.loads(attempt['raw_response'])
+        if not isinstance(raw,dict) or (expected_model is not None and raw.get('model') != expected_model):
+            return None
+        if type(recovered['pred_months']) is not int or parse_prediction(raw) != recovered['pred_months']:
+            return None
+    except (FileNotFoundError, ValueError, KeyError, IndexError, TypeError):
+        return None
+    # Keep the original temporary file intact if even the retried replacement fails.
+    replace_with_retry(temp,path)
+    return recovered
+
+
 def execute(output, max_new, timeout, retries, retry_failed=False, expected_requests=80, reuse_payloads=False,
             expected_model=None, stop_on_invalid=False):
     manifest = read_json(output/'manifest.json')
@@ -199,6 +237,12 @@ def execute(output, max_new, timeout, retries, retry_failed=False, expected_requ
             if previous['status'] == 'success':
                 continue
             if previous['status'] in ('in_flight','uncertain'):
+                recovered = restore_saved_response(path,item,previous,expected_model)
+                if recovered is not None:
+                    if reuse_payloads:
+                        cache[item['request_hash']] = (path,recovered)
+                    print(item['case_id'],item['experiment'],'success (recovered from disk)',flush=True)
+                    continue
                 raise SystemExit('Uncertain request found; inspect response record before manual reconciliation; no automatic resend.')
             if not retry_failed:
                 raise SystemExit('Existing failed request found; inspect its error and use --retry-failed explicitly. No next-group request sent.')
