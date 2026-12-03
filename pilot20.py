@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+import re
 import sys
 import time
 import urllib.error
@@ -172,7 +173,7 @@ def parse_prediction(response):
     return value
 
 
-def restore_saved_response(path, item, previous, expected_model=None):
+def restore_saved_response(path, item, previous, expected_model=None, expected_fingerprint=None):
     """Publish a verified successful response left by an interrupted atomic save."""
     if previous['status'] not in ('in_flight','uncertain'):
         return None
@@ -194,6 +195,8 @@ def restore_saved_response(path, item, previous, expected_model=None):
         raw = json.loads(attempt['raw_response'])
         if not isinstance(raw,dict) or (expected_model is not None and raw.get('model') != expected_model):
             return None
+        if expected_fingerprint is not None and raw.get('system_fingerprint') != expected_fingerprint:
+            return None
         if type(recovered['pred_months']) is not int or parse_prediction(raw) != recovered['pred_months']:
             return None
     except (FileNotFoundError, ValueError, KeyError, IndexError, TypeError):
@@ -203,8 +206,18 @@ def restore_saved_response(path, item, previous, expected_model=None):
     return recovered
 
 
+def failed_during_tls_handshake(record):
+    if record['status'] != 'uncertain' or not record['attempts']:
+        return False
+    last = record['attempts'][-1]
+    # urllib opens a fresh HTTPS connection and completes TLS before sending the POST.
+    return ('http_status' not in last and 'raw_response' not in last
+            and re.fullmatch(r'<urlopen error _ssl\.c:\d+: The handshake operation timed out>',
+                             last.get('error', '')) is not None)
+
+
 def execute(output, max_new, timeout, retries, retry_failed=False, expected_requests=80, reuse_payloads=False,
-            expected_model=None, stop_on_invalid=False):
+            expected_model=None, stop_on_invalid=False, expected_fingerprint=None, skip_uncertain_cases=()):
     manifest = read_json(output/'manifest.json')
     requests = read_rows(output/'requests.jsonl')
     assert sha(requests) == manifest['requests_hash'] and len(requests) == expected_requests
@@ -237,14 +250,20 @@ def execute(output, max_new, timeout, retries, retry_failed=False, expected_requ
             if previous['status'] == 'success':
                 continue
             if previous['status'] in ('in_flight','uncertain'):
-                recovered = restore_saved_response(path,item,previous,expected_model)
+                recovered = restore_saved_response(path,item,previous,expected_model,expected_fingerprint)
                 if recovered is not None:
                     if reuse_payloads:
                         cache[item['request_hash']] = (path,recovered)
                     print(item['case_id'],item['experiment'],'success (recovered from disk)',flush=True)
                     continue
-                raise SystemExit('Uncertain request found; inspect response record before manual reconciliation; no automatic resend.')
-            if not retry_failed:
+                if item['case_id'] in skip_uncertain_cases:
+                    print(item['case_id'],item['experiment'],'skipped (saved outcome uncertain)',flush=True)
+                    continue
+                if not failed_during_tls_handshake(previous):
+                    raise SystemExit('Uncertain request found; inspect response record before manual reconciliation; no automatic resend.')
+                if not retry_failed:
+                    raise SystemExit('Previous TLS handshake timed out before the POST. Use --retry-failed to resume.')
+            elif not retry_failed:
                 raise SystemExit('Existing failed request found; inspect its error and use --retry-failed explicitly. No next-group request sent.')
             history = previous['attempts']
         elif reuse_payloads and item['request_hash'] in cache:
@@ -283,6 +302,8 @@ def execute(output, max_new, timeout, retries, retry_failed=False, expected_requ
                 entry['system_fingerprint'] = parsed.get('system_fingerprint')
                 if expected_model is not None and entry['served_model'] != expected_model:
                     raise ValueError('Response model differs from the frozen model')
+                if expected_fingerprint is not None and entry['system_fingerprint'] != expected_fingerprint:
+                    raise ValueError('Response backend fingerprint differs from the original test responses')
                 record['pred_months'] = parse_prediction(parsed)
                 record['status'] = 'success'
             except urllib.error.HTTPError as exc:

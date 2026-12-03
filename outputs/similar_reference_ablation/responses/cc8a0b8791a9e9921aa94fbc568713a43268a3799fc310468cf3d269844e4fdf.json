@@ -1,0 +1,1 @@
+{"attempts": [{"error": "The read operation timed out", "seconds": 60.069350481033325, "started_unix": 1796272371.6409976}], "case_id": "cail_781e52e56c4f89f415cdd1f0", "experiment": "base__char24__k1__fact_cases_no_term", "model": "deepseek-flash", "pred_months": null, "request_hash": "458739f37977fef22f837ab44ff9268fdefa9f3b3d133228f267e8d2ca139d88", "status": "uncertain"}

@@ -1,0 +1,1 @@
+{"api_calls": 0, "length_tolerance": 0.1, "matched_within_tolerance": 2000, "max_absolute_relative_length_gap": 0.1, "mean_random_query_cosine": 0.030270327801568783, "mean_similar_query_cosine": 0.23882738322019578, "median_absolute_relative_length_gap": 0.04966887417218543, "original_predictions_reused": 4000, "random_requests": 2000, "random_seed": 42, "test_cases": 2000}
