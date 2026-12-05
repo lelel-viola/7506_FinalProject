@@ -9,7 +9,7 @@ import numpy as np
 import sklearn
 
 from dev_experiments import conditions, match_cases
-from pilot20 import ENDPOINT, SYSTEM, build_request, encoded, execute, file_hash, read_json, read_rows, save, sha
+from pilot20 import QWEN_MODEL, SYSTEM, build_request, encoded, execute, file_hash, model_api, read_json, read_rows, save, sha
 from prepare_cail import normalized
 
 
@@ -34,20 +34,27 @@ PRICING = {
         'peak': {'cache_hit': 0.04, 'cache_miss': 2.0, 'output': 8.0},
     },
 }
+QWEN_PRICING = {
+    'checked_on': '2026-12-02',
+    'source': 'https://www.qianwenai.com/models/qwen3.8-flash#pricing',
+    'cny_per_million_tokens': {
+        'standard': {'cache_hit': 0.1, 'cache_miss': 0.8, 'output': 2.7},
+    },
+}
 
 
-def request_template():
-    template = build_request({'case_id':'', 'fact':''}, [], [], 'fact_only', MODEL)['payload']
+def request_template(model=MODEL):
+    template = build_request({'case_id':'', 'fact':''}, [], [], 'fact_only', model)['payload']
     return {key:value for key,value in template.items() if key != 'messages'}
 
 
-def frozen_config():
+def frozen_config(model=MODEL):
     return {
-        'endpoint': ENDPOINT,
-        'model': MODEL,
-        'published_model_release': 'DeepSeek-V4.1-Flash-1017',
-        'observed_dev_fingerprint': 'bc19ba97cbe016479903222bb1578db6',
-        'prompt': {'version': 'base', 'system': SYSTEM, 'request_template': request_template()},
+        'endpoint': model_api(model)[0],
+        'model': model,
+        'published_model_release': 'DeepSeek-V4.1-Flash-1017' if model == MODEL else None,
+        'observed_dev_fingerprint': 'bc19ba97cbe016479903222bb1578db6' if model == MODEL else None,
+        'prompt': {'version': 'base', 'system': SYSTEM, 'request_template': request_template(model)},
         'groups': GROUPS,
         'retrieval': {'method': RETRIEVAL, 'char_ngrams': [2,4], 'maximum_features': 120000,
                       'top_k': K, 'near_threshold': NEAR_THRESHOLD, 'min_similarity_exclusive': MIN_SIMILARITY,
@@ -64,7 +71,8 @@ def frozen_config():
 
 def load_plan(output):
     manifest = read_json(output/'manifest.json')
-    if manifest.get('schema') != SCHEMA or manifest.get('config') != frozen_config():
+    model = manifest.get('model')
+    if model not in (MODEL, QWEN_MODEL) or manifest.get('schema') != SCHEMA or manifest.get('config') != frozen_config(model):
         raise ValueError('Output does not match the frozen final test configuration')
     requests = read_rows(output/'requests.jsonl')
     if len(requests) != manifest['request_count'] or sha(requests) != manifest['requests_hash']:
@@ -84,10 +92,12 @@ def check_disjoint(queries, pool, dev):
             raise ValueError('Dataset splits overlap')
 
 
-def prepare(data, output):
+def prepare(data, output, model=MODEL):
     fingerprints = {name:file_hash(data/name) for name in SOURCE_FILES}
     if (output/'manifest.json').exists():
         manifest,_ = load_plan(output)
+        if manifest['model'] != model:
+            raise ValueError('Use a new output directory to prepare a different model')
         if manifest['source'] != str(data.resolve()) or manifest['source_sha256'] != fingerprints:
             raise ValueError('Dataset changed since the test plan was prepared')
         print(f"Verified {manifest['request_count']} frozen requests. No API calls.")
@@ -121,7 +131,7 @@ def prepare(data, output):
     if missing:
         raise ValueError(f'Missing eligible reference for {len(missing)} test cases: {missing[:10]}')
     requests, ref_rows = [], []
-    template = request_template()
+    template = request_template(model)
     for query in queries:
         case_id = query['case_id']
         index,similarity = selections[(case_id,RETRIEVAL)][0]
@@ -131,7 +141,7 @@ def prepare(data, output):
             group = 'fact_law' if spec['law'] else 'fact_only'
             if spec['k']:
                 group = 'fact_law_cases' if spec['law'] else 'fact_cases'
-            item = build_request(query,articles[case_id],refs,group,MODEL)
+            item = build_request(query,articles[case_id],refs,group,model)
             item['experiment'] = experiment
             payload = item['payload']
             body = json.loads(payload['messages'][1]['content'])
@@ -153,7 +163,7 @@ def prepare(data, output):
     dry_run = {'test_cases':len(ids),'reference_pool_size':len(pool),'request_count':len(requests),
                'reference_shortfalls':0,'api_calls':0,'query_sentence_in_input':False}
     save(output/'dry_run_report.json',dry_run)
-    manifest = {'schema':SCHEMA, 'config':frozen_config(), 'model':MODEL, 'groups':GROUPS,
+    manifest = {'schema':SCHEMA, 'config':frozen_config(model), 'model':model, 'groups':GROUPS,
                 'case_ids':ids,'sample_size':len(ids),'request_count':len(requests),
                 'requests_hash':sha(requests),'references_sha256':file_hash(output/'references.jsonl'),
                 'source':str(data.resolve()),'source_sha256':fingerprints,
@@ -167,17 +177,19 @@ def prompt_chars(item):
     return sum(len(message['content']) for message in item['payload']['messages'])
 
 
-def quote(input_tokens, output_tokens, cache_hits):
-    prices = PRICING['cny_per_million_tokens']
+def quote(input_tokens, output_tokens, cache_hits, pricing=PRICING):
+    prices = pricing['cny_per_million_tokens']
     return {period:round((cache_hits * rate['cache_hit'] + (input_tokens-cache_hits) * rate['cache_miss']
                           + output_tokens * rate['output'])/1_000_000,4) for period,rate in prices.items()}
 
 
 def estimate(output, dev_output):
-    _,requests = load_plan(output)
+    manifest,requests = load_plan(output)
+    model = manifest['model']
+    pricing = QWEN_PRICING if model == QWEN_MODEL else PRICING
     dev = read_json(dev_output/'manifest.json')
     dev_requests = read_rows(dev_output/'requests.jsonl')
-    if sha(dev_requests) != dev['requests_hash'] or dev['model'] != MODEL:
+    if sha(dev_requests) != dev['requests_hash'] or dev['model'] != model:
         raise ValueError('Dev calibration requests or model differ')
     final_chars = {group:0 for group in GROUPS}
     final_counts = {group:0 for group in GROUPS}
@@ -200,7 +212,8 @@ def estimate(output, dev_output):
         t['chars'] += prompt_chars(item)
         t['input'] += usage['prompt_tokens']
         t['output'] += usage['completion_tokens']
-        t['cache_hit'] += usage['prompt_cache_hit_tokens']
+        t['cache_hit'] += usage.get('prompt_cache_hit_tokens') or (
+            usage.get('prompt_tokens_details') or {}).get('cached_tokens') or 0
     by_group = {}
     for group,t in totals.items():
         if t['n'] != dev['sample_size']:
@@ -215,13 +228,13 @@ def estimate(output, dev_output):
     input_tokens = sum(r['input_tokens_estimated'] for r in by_group.values())
     output_tokens = sum(r['output_tokens_estimated'] for r in by_group.values())
     cache_hits = sum(r['dev_cache_share_scenario_tokens'] for r in by_group.values())
-    max_output_tokens = len(requests) * request_template()['max_tokens']
-    report = {'pricing':PRICING,'method':'dev measured token-per-character by group, scaled to frozen test prompt lengths',
+    max_output_tokens = len(requests) * request_template(model)['max_tokens']
+    report = {'pricing':pricing,'method':'dev measured token-per-character by group, scaled to frozen test prompt lengths',
               'request_count':len(requests),'input_tokens_estimated':input_tokens,
               'output_tokens_estimated':output_tokens,'groups':by_group,
-              'cny_with_dev_cache_share':quote(input_tokens,output_tokens,cache_hits),
-              'cny_without_cache':quote(input_tokens,output_tokens,0),
-              'cny_without_cache_and_all_outputs_at_token_limit':quote(input_tokens,max_output_tokens,0),
+              'cny_with_dev_cache_share':quote(input_tokens,output_tokens,cache_hits,pricing),
+              'cny_without_cache':quote(input_tokens,output_tokens,0,pricing),
+              'cny_without_cache_and_all_outputs_at_token_limit':quote(input_tokens,max_output_tokens,0,pricing),
               'estimate_notes':'Cache is a scenario only. Actual billing depends on token usage, time and retries.'}
     save(output/'cost_estimate.json',report)
     print(f"Estimated usage: {input_tokens:,} input + {output_tokens:,} output tokens.")
@@ -235,9 +248,17 @@ def main():
     parser.add_argument('--data',type=Path,default=Path('outputs/expanded'))
     parser.add_argument('--dev',type=Path,default=Path('outputs/dev50'))
     parser.add_argument('--output',type=Path,default=DEFAULT_OUTPUT)
+    parser.add_argument('--model',choices=(MODEL,QWEN_MODEL),help='Model for prepare; run and estimate read the saved plan')
     parser.add_argument('--max-new',type=int,default=1)
-    parser.add_argument('--retry-failed',action='store_true')
+    failure_action = parser.add_mutually_exclusive_group()
+    failure_action.add_argument('--retry-failed',action='store_true')
+    failure_action.add_argument('--skip-invalid-predictions',action='store_true',
+                                help='Skip saved predictions with an invalid pred_months value during run')
     args = parser.parse_args()
+    if args.model is not None and args.stage != 'prepare':
+        parser.error('--model is only used with prepare')
+    if args.skip_invalid_predictions and args.stage != 'run':
+        parser.error('--skip-invalid-predictions is only used with run')
     if args.max_new < 1:
         parser.error('--max-new must be positive')
     output = args.output
@@ -251,11 +272,12 @@ def main():
     try:
         os.close(fd)
         if args.stage == 'prepare':
-            prepare(args.data,output)
+            prepare(args.data,output,args.model or MODEL)
         else:
             manifest,_ = load_plan(output)
             execute(output,args.max_new,TIMEOUT,RETRIES,args.retry_failed,expected_requests=manifest['request_count'],
-                    expected_model=MODEL,stop_on_invalid=True)
+                    expected_model=manifest['model'],stop_on_invalid=True,
+                    skip_invalid_predictions=args.skip_invalid_predictions)
     finally:
         lock.unlink()
 

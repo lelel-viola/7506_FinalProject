@@ -15,7 +15,7 @@
 
 法条组使用的是**真实法条标签编号**，不是模型预测的法条，也没有提供法条正文。该实验衡量已知正确法条编号时的帮助。查询真实刑期不得进入任何组的提示词；参考案例可以展示其自身真实刑期。
 
-目前已完成 20 条 dev 试跑、50 条 dev 对照实验和 2000 条独立 test 的正式评测。正式评测四组共获得 8000 个有效预测。随后在同一批 test 上补充了随机参考对照，并分别检验了省略随机案例和相似案例刑期的效果。
+目前已完成 20 条 dev 试跑、50 条 dev 对照实验和 2000 条独立 test 的正式评测。正式评测四组共获得 8000 个有效预测。
 
 ## 2. 基线与实验结果
 
@@ -109,66 +109,7 @@ MAE 是预测与真实刑期之差的绝对值均值，单位为月，越低越�
 - **主要对比的区间包含 0。** 组合组比仅事实组低 0.1250 月 MAE，幅度小于 dev50 同配置观察到的 0.66 月。组合组的误差≤3 月、≤6 月比例分别提高 1.10 和 0.90 个百分点，对应配对区间分别为 [−0.65, +2.80] 和 [−0.15, +2.00] 个百分点。
 - **真实法条编号的增量证据较弱。** 单独加入编号及在案例组上额外加入编号，MAE 点估计均略有上升，两项区间均包含 0。四个模型组的 MAE 均低于两个简单基线。仅事实组相对参考池中位数已低 1.4240 月，95% 区间为 [−1.7695, −1.0970] 月。
 
-这些结论适用于筛选后的盗窃案件、当前模型和提示词。同一批 test 的随机参考补充对照结果见第 2.5 节。完整指标、配对区间和逐案结果见 [scores.md](outputs/final_test/scores.md)、[paired_bootstrap.json](outputs/final_test/paired_bootstrap.json) 和 [case_errors.jsonl](outputs/final_test/case_errors.jsonl)。
-
-### 2.5 随机参考补充对照结果
-
-三组在同样的 2000 条盗窃案件上均完成 2000 个有效预测，使用同一模型和已核对的后端指纹。随机案例和相似案例均提供该参考案例的事实与真实刑期，两者的参考事实长度相差均在 10% 以内。
-
-| 条件 | 共同样本 MAE（月） | 误差 ≤3 月 | 误差 ≤6 月 |
-| --- | ---: | ---: | ---: |
-| 仅事实 | 3.6715 | 70.45% | 88.05% |
-| 事实＋1 条随机案例 | 3.5395 | 71.75% | 89.45% |
-| 事实＋1 条相似案例 | 3.5220 | 71.10% | 88.70% |
-
-| MAE 比较（前者减后者） | 差值（月） | 配对 95% 区间（月） |
-| --- | ---: | ---: |
-| 相似案例组 − 随机案例组（主要对比） | −0.0175 | [−0.1210, +0.0885] |
-| 随机案例组 − 仅事实组 | −0.1320 | [−0.2700, −0.0035] |
-| 相似案例组 − 仅事实组 | −0.1495 | [−0.2810, −0.0140] |
-
-在这次固定种子的对照中，加入一条随机案例也使 MAE 小幅降低。相似组比随机组仅低 0.0175 月，区间跨过 0，现有数据不足以判断相似检索是否带来额外收益。两个参考组都提供了真实参考刑期。第 2.6 节报告在同一条随机案例中省略结构化刑期字段的结果。本节比较为探索性结果，配对区间对案件重采样，数值以本次抽中的参考案例为条件，各比较的区间未经多重比较校正。完整结果见 [scores.md](outputs/random_reference_test/scores.md) 和 [paired_bootstrap.json](outputs/random_reference_test/paired_bootstrap.json)。
-
-### 2.6 参考刑期消融结果
-
-三组在同一批 2000 条盗窃案件上均完成 2000 个有效预测，模型为 `deepseek-flash`。两个随机参考组使用同一条历史案例的事实，唯一的输入差异是是否提供该案例的结构化刑期字段。
-
-| 条件 | 共同样本 MAE（月） | 误差 ≤3 月 | 误差 ≤6 月 |
-| --- | ---: | ---: | ---: |
-| 仅事实 | 3.6715 | 70.45% | 88.05% |
-| 事实＋1 条随机案例（仅参考事实） | 3.5220 | 71.80% | 89.25% |
-| 事实＋同一条随机案例（参考事实和刑期） | 3.5395 | 71.75% | 89.45% |
-
-| MAE 比较（前者减后者） | 差值（月） | 配对 95% 区间（月） |
-| --- | ---: | ---: |
-| 提供参考刑期组 − 省略参考刑期组（主要对比） | +0.0175 | [−0.0690, +0.1055] |
-| 省略参考刑期组 − 仅事实组 | −0.1495 | [−0.2765, −0.0165] |
-| 提供参考刑期组 − 仅事实组 | −0.1320 | [−0.2700, −0.0035] |
-
-- **显式提供参考刑期的平均收益尚无明确证据。** 加入该字段后，487 条案件的预测值发生变化。按绝对误差计算，220 条改善、235 条变差、1545 条持平。两档命中率的配对差值区间也都包含 0。
-- **省略参考刑期时，随机案例组相对仅事实组仍有小幅改善。** MAE 低 0.1495 月，约 4.1%。该结果适用于本次固定种子抽出的案例，参考事实原文仍可能含有判罚相关线索。区间来自对案件做 5000 次配对 bootstrap，各比较的区间未经多重比较校正。
-
-完整结果见 [scores.md](outputs/reference_term_ablation/scores.md) 和 [paired_bootstrap.json](outputs/reference_term_ablation/paired_bootstrap.json)。实验设计与复现命令见第 3.7 节。
-
-### 2.7 参考来源与刑期字段的四组对照结果
-
-相似案例只提供参考事实的一组获得 1999 个有效预测，完成率为 99.95%。一条请求在读取响应时超时，保留为结果不确定。其余三组各完成 2000 个预测。以下指标和配对比较统一使用 1999 条四组共同有效的盗窃案件。[失败记录](outputs/similar_reference_ablation/failures.json)
-
-| 条件 | 共同样本 MAE（月） | 误差 ≤3 月 | 误差 ≤6 月 |
-| --- | ---: | ---: | ---: |
-| 事实＋随机案例事实 | 3.5228 | 71.79% | 89.24% |
-| 事实＋相似案例事实 | 3.5118 | 72.19% | 89.29% |
-| 事实＋随机案例事实和刑期 | 3.5403 | 71.74% | 89.44% |
-| 事实＋相似案例事实和刑期 | 3.5228 | 71.09% | 88.69% |
-
-| MAE 比较（前者减后者） | 差值（月） | 配对 95% 区间（月） |
-| --- | ---: | ---: |
-| 相似组 − 随机组（均省略参考刑期，主要对比） | −0.0110 | [−0.1111, +0.0890] |
-| 相似组 − 随机组（均提供参考刑期） | −0.0175 | [−0.1251, +0.0880] |
-| 相似组提供刑期 − 省略刑期 | +0.0110 | [−0.0965, +0.1186] |
-| 随机组提供刑期 − 省略刑期 | +0.0175 | [−0.0675, +0.1051] |
-
-只给参考事实时，相似组的 MAE 最低，但比随机组仅低 0.0110 月，两档命中率的配对区间也都跨过 0。当前结果尚不足以确认 `char24` 检索优于长度匹配的随机选择。在随机和相似参考中，显式加入刑期的 MAE 点估计均略升，区间均跨过 0。这些探索性比较使用同一批 test 和一次固定种子的随机配对，参考事实中可能保留判罚线索。[完整评分](outputs/similar_reference_ablation/scores.md) [配对区间](outputs/similar_reference_ablation/paired_bootstrap.json)
+这些结论适用于筛选后的盗窃案件、当前模型和提示词。正式 test 检验的是添加一条检索参考相对不添加参考的效果。检索与随机参考的比较仅在 dev 上开展。完整指标、配对区间和逐案结果见 [scores.md](outputs/final_test/scores.md)、[paired_bootstrap.json](outputs/final_test/paired_bootstrap.json) 和 [case_errors.jsonl](outputs/final_test/case_errors.jsonl)。
 
 ## 3. 实现与运行指令
 
@@ -252,11 +193,49 @@ API 使用 `POST https://api.deepseek.com/chat/completions`，JSON 输出模式�
 
 更详细的试跑步骤和恢复说明见 [pilot20 说明](outputs/pilot20/README.md)。
 
-### 3.4 正式 test 配置与费用
+#### 使用 Qwen3.8-Flash 做对照实验
+
+原有 DeepSeek 实验仍可使用上面的命令复现。千问使用独立的输出目录，沿用相同的案件、提示词、实验组和评分逻辑。模型 ID 为 `qwen3.8-flash`，使用[千问北京地域的 OpenAI 兼容接口](https://www.qianwenai.com/models/qwen3.8-flash#api-reference)。请使用对该接口有权限的 API Key。请求使用 JSON 输出和 `enable_thinking=false`，保持 `temperature=0` 和 128 tokens 的输出上限。
+
+```powershell
+# 生成计划，不调用 API
+& $Python .\pilot20.py prepare --model qwen3.8-flash --output outputs/pilot20_qwen
+if ($LASTEXITCODE -ne 0) { throw 'Qwen pilot prepare failed' }
+
+# 在运行脚本的同一个终端内隐藏输入 Key
+$secret = Read-Host '粘贴完整千问 API Key 后按回车' -AsSecureString
+$env:DASHSCOPE_API_KEY = [System.Net.NetworkCredential]::new('', $secret).Password
+
+# 先试一条付费请求，成功后再扩大范围
+& $Python .\pilot20.py run --output outputs/pilot20_qwen --max-new 1
+if ($LASTEXITCODE -ne 0) { throw 'Qwen pilot failed; inspect saved response' }
+& $Python .\pilot20.py run --output outputs/pilot20_qwen --max-new 80
+& $Python .\score_pilot20.py --output outputs/pilot20_qwen
+```
+
+如需排查连接或鉴权，可运行 `& $Python .\diagnose_deepseek.py --output outputs/pilot20_qwen`，脚本会按该目录计划查询千问的模型列表。
+
+要跑 dev50 或正式 test，可继续使用下列命令。`prepare`、`estimate` 和评分均在本地执行。正式评测前，可用已完成的千问 dev50 用量按[千问公布的价格](https://www.qianwenai.com/models/qwen3.8-flash#pricing)估算费用。
+
+```powershell
+& $Python .\dev_experiments.py prepare --model qwen3.8-flash --output outputs/dev50_qwen --pilot outputs/pilot20_qwen
+& $Python .\dev_experiments.py run --output outputs/dev50_qwen --max-new 1
+# 查看 dev50_qwen/dry_run_report.json，按预算增大 --max-new，完成后评分
+& $Python .\score_dev_experiments.py --output outputs/dev50_qwen
+
+& $Python .\final_test.py prepare --model qwen3.8-flash --output outputs/final_test_qwen
+# 此步骤需要千问 dev50 中与正式四组对应的成功响应
+& $Python .\final_test.py estimate --dev outputs/dev50_qwen --output outputs/final_test_qwen
+& $Python .\final_test.py run --output outputs/final_test_qwen --max-new 1
+# 按预算增大 --max-new。成功项在续跑时自动跳过
+& $Python .\score_final_test.py --output outputs/final_test_qwen
+```
+
+### 3.4 正式 test 配置与费用（DeepSeek）
 
 正式评测保留 `deepseek-flash`、`base` 提示词和四组条件。dev50 的 1400 条原始响应均通过整数输出校验，返回模型名和后端指纹一致。官方目前将 `deepseek-flash` 对应到 DeepSeek-V4.1-Flash-1017。服务商可以更新该别名，正式响应会保存实际返回的模型名和后端指纹。请求保留 dev 的 JSON 输出配置，关闭 thinking，发送 `temperature=0`，最多输出 128 tokens。参见 [DeepSeek 官方模型说明](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
 
-两组案例条件统一从同一个 6080 条训练参考池选 **1 条 `char24` 参考**。检索仅使用案件事实，字符 2–4 gram TF-IDF 拟合于参考池，按余弦排序，排除精确重复以及在去重空间或检索空间中相似度达到 0.90 的结果。组合组在 dev 上与 2 条 `stored` 参考并列，MAE 为 2.96 月，误差≤3月和≤6月的比例分别为 74% 和 92%。1 条 `char24` 的组合组平均输入为 680.2 tokens，2 条 `stored` 为 887.7 tokens，相差约 23%。选择一条参考是基于开发集效果与请求长度作出的取舍。两个组合相对仅事实组的 MAE 差值区间均含 0，正式四组主要评估法条与案例输入的作用，正式评测后另外运行了随机参考对照。
+两组案例条件统一从同一个 6080 条训练参考池选 **1 条 `char24` 参考**。检索仅使用案件事实，字符 2–4 gram TF-IDF 拟合于参考池，按余弦排序，排除精确重复以及在去重空间或检索空间中相似度达到 0.90 的结果。组合组在 dev 上与 2 条 `stored` 参考并列，MAE 为 2.96 月，误差≤3月和≤6月的比例分别为 74% 和 92%。1 条 `char24` 的组合组平均输入为 680.2 tokens，2 条 `stored` 为 887.7 tokens，相差约 23%。选择一条参考是基于开发集效果与请求长度作出的取舍。两个组合相对仅事实组的 MAE 差值区间均含 0，正式四组主要评估法条与案例输入的作用，随机参考对照的证据来自 dev50。
 
 本地已生成正式计划，覆盖 2000 条 test 和 8000 个请求。每条 test 匹配到一条参考，两组案例条件共用同一条。计划保存提示词、模型、检索设置和数据哈希。法条条件只从标签投影真实法条编号，查询刑期供离线评分读取。计划见 [manifest.json](outputs/final_test/manifest.json)，离线检查见 [dry_run_report.json](outputs/final_test/dry_run_report.json)。
 
@@ -302,102 +281,13 @@ if ($LASTEXITCODE -eq 0) {
 | `dev_experiments.py` | 可配置dev规模、两版提示词、1/2条参考、两种检索与随机对照 |
 | `score_dev_experiments.py` | 更大dev独立评分、逐案误差、配对bootstrap置信区间 |
 | `final_test.py`、`score_final_test.py` | 冻结正式 test 计划、估算费用、续跑和独立评分 |
-| `random_reference_test.py`、`score_random_reference.py` | 长度匹配的随机案例补充对照及三组配对评分 |
-| `reference_term_ablation.py` | 构造随机和相似案例省略刑期的对照、续跑预测和独立评分 |
 | `DEV_EXPERIMENTS.md` | 更大dev实验设计、预算规模、运行与结果解读 |
 | `diagnose_deepseek.py` | API地址、鉴权与模型列表诊断 |
 | `test_prepare_cail.py`、`test_pilot20.py` | 数据处理和试跑逻辑测试 |
 | `outputs/expanded` | 正式数据、参考匹配和数据审计报告 |
 | `outputs/pilot20` | 20条清单、80个请求、逐条响应、评分和说明 |
 | `outputs/final_test` | 正式配置、参考匹配、8000 个请求与响应、费用估算和独立评分 |
-| `outputs/random_reference_test` | 随机参考匹配、2000 个新请求和 4000 个原对照预测 |
-| `outputs/reference_term_ablation` | 参考刑期消融计划、复用的对照预测及该实验的响应和评分 |
-| `outputs/similar_reference_ablation` | 相似案例省略刑期的请求、其余三组预测和四组配对评分 |
 | `RUN_RESULTS.md` | 数据扩容过程与实测结果记录 |
-
-### 3.6 随机参考补充对照
-
-在原 2000 条盗窃 test 上增加「事实＋1 条随机案例」，与已完成的「仅事实」和「事实＋1 条相似案例」比较。复用原有的 4000 个预测。新请求直接使用相似案例组的模型、提示词、案件事实及生成设置，每条仅更换参考案例的事实和刑期。运行时核对模型名与原响应记录中的后端指纹，发现不一致时停止。
-
-随机案例来自原来的 6080 条训练参考池。固定种子为 42，每个案件独立抽样。先在合格的候选中，从参考事实长度与相似案例相差不超过 10% 的案例均匀抽取一条，必要时回退到长度最接近的合格案例。排除查询案件和原相似参考的重复文本，以及在原去重空间或 `char24` 空间中与二者相似度达到 0.90 的候选。实际准备的 2000 条随机参考全部落在 10% 以内，绝对长度差比例的中位数为 4.97%。准备结果见 [dry_run_report.json](outputs/random_reference_test/dry_run_report.json)。
-
-主要比较为「相似案例组的 MAE − 随机案例组的 MAE」。同时报告随机案例相对仅事实的差值，以及相似案例相对仅事实的差值。三项均在同样的共同有效案件上做 5000 次配对 bootstrap，并报告完成率及误差≤3、≤6 月的比例。这个对照在看过原正式结果后补充，结论按探索性结果解释。单个固定种子的结果受本次随机抽取影响。
-
-```powershell
-# 本地生成或复核计划，无 API 调用
-& $Python .\random_reference_test.py prepare
-
-# 在已经设置 DEEPSEEK_API_KEY 的终端验证第一条随机请求
-& $Python .\random_reference_test.py run --max-new 1
-if ($LASTEXITCODE -ne 0) { throw '首条随机参考请求失败，请检查保存的响应' }
-
-# 跳过已有成功结果并继续，结束后离线评分
-& $Python .\random_reference_test.py run --max-new 2000
-if ($LASTEXITCODE -eq 0) { & $Python .\score_random_reference.py }
-```
-
-评分文件位于 `outputs/random_reference_test`，包括 `scores.md`、`scores.json`、`paired_bootstrap.json` 和 `failures.json`。正式跑完时应显示 `2000 common across 3 conditions; 0 random requests incomplete.`。
-
-### 3.7 随机案例的参考刑期消融
-
-在同一批 2000 条 test 中比较「仅事实」「事实＋随机案例事实」「事实＋同一随机案例事实和刑期」。复用第一组和第三组已有的 4000 个预测，为中间组新增 2000 个请求。中间组沿用每条原随机匹配的案例 ID、事实原文、查询、提示词和生成设置，仅删除 `reference_cases[0].imprisonment`。因此比较针对显式提供的结构化刑期，参考事实原文中的历史判罚叙述仍然保留。待预测案件的真实刑期继续只用于离线评分。
-
-主要比较为「提供参考刑期组的 MAE − 省略参考刑期组的 MAE」。次要比较为两组分别相对仅事实的差值。评分在三组共同有效的案件上做 5000 次配对 bootstrap，报告 MAE 差值、95% 区间、完成率和两档命中率。该实验是对随机参考结果的探索性补充，测量当前随机配对下明确给出参考刑期的增量效果。
-
-```powershell
-Set-Location 'C:\Users\76803\Desktop\7506_final'
-$Python = 'C:\anaconda\envs\mp1\python.exe'
-
-# 本地校验 2,000 条请求及复用的对照预测
-& $Python .\reference_term_ablation.py prepare
-if ($LASTEXITCODE -ne 0) { throw '消融计划准备失败' }
-
-# 新终端没有 Key 时，用隐藏输入设置
-if (-not $env:DEEPSEEK_API_KEY) {
-    $env:DEEPSEEK_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host '请粘贴 DeepSeek API Key' -AsSecureString)).Password
-}
-
-# 先验证一条，成功后继续，评分全程在本地执行
-& $Python .\reference_term_ablation.py run --max-new 1
-if ($LASTEXITCODE -ne 0) { throw '首条消融请求失败，请检查响应记录' }
-& $Python .\reference_term_ablation.py run --max-new 2000
-if ($LASTEXITCODE -eq 0) { & $Python .\reference_term_ablation.py score }
-```
-
-本次 2000 个消融请求已完成，结果见第 2.6 节。运行时校验模型和后端指纹，逐条保存并跳过已有成功结果。中断后可用同一条 `run --max-new 2000` 续跑。确认请求在 TLS 握手阶段超时，可以加 `--retry-failed` 恢复。发送状态不明时先检查保存的响应记录。`outputs/reference_term_ablation` 保存了请求计划、响应、评分、配对区间、失败清单和 token 用量。
-
-### 3.8 相似案例省略参考刑期的补充对照
-
-在同一批 2000 条盗窃 test 上，补齐参考案例来源和是否提供刑期两个因素的四组对照。
-
-| 参考来源 | 只给参考事实 | 提供参考事实和刑期 |
-| --- | --- | --- |
-| 长度匹配的 1 条随机案例 | 复用已有预测 | 复用已有预测 |
-| `char24` 检索的 1 条相似案例 | 新增 2000 个请求 | 复用已有预测 |
-
-每条新请求沿用原相似案例的 ID、事实、查询、提示词和生成设置，仅删除 `reference_cases[0].imprisonment`。和省略刑期的随机组相比，每条请求仅参考案例不同。两组复用原先长度匹配、去重后的案例，运行时继续校验模型和后端指纹。
-
-主要比较为「相似案例事实组 MAE − 随机案例事实组 MAE」，负值表示相似组误差更低。另报告提供刑期时相似组与随机组的差异，以及两种参考来源各自加入刑期前后的差异。四组在共同有效案件上做 5000 次配对 bootstrap。该对照是在同一 test 上追加的探索性实验，参考事实原文可能包含判罚线索。
-
-```powershell
-Set-Location 'C:\Users\76803\Desktop\7506_final'
-$Python = 'C:\anaconda\envs\mp1\python.exe'
-
-& $Python .\reference_term_ablation.py prepare --reference similar
-if ($LASTEXITCODE -ne 0) { throw '对照计划准备失败' }
-
-if (-not $env:DEEPSEEK_API_KEY) {
-    $env:DEEPSEEK_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host '请粘贴 DeepSeek API Key' -AsSecureString)).Password
-}
-
-& $Python .\reference_term_ablation.py run --reference similar --max-new 1
-if ($LASTEXITCODE -ne 0) { throw '首条请求失败，请检查保存的响应' }
-
-& $Python .\reference_term_ablation.py run --reference similar --max-new 2000
-if ($LASTEXITCODE -eq 0) { & $Python .\reference_term_ablation.py score --reference similar }
-```
-
-本次运行和评分已完成，结果见第 2.7 节。若读取响应超时且本地无法恢复，可在续跑时加 `--skip-uncertain-case CASE_ID` 跳过指定案件。原记录保留，评分会将该案列入 `failures.json`，并在其余共同有效案件上做配对比较。`outputs/similar_reference_ablation` 保存了请求计划、响应、评分和配对区间。
 
 ## 4. 数据筛选、划分与泄漏控制
 
@@ -451,9 +341,9 @@ Large 无官方 valid，本项目显式从官方 train 派生独立 dev，参考
 
 复用 `prepare_cail.py --target`，从官方训练集分别派生各罪名的 dev 和参考池，从官方测试集抽取各自的独立 test。继续使用单被告、1–120 月等相同筛选条件，并检查新旧数据间的重复。将预测提示词中的罪名参数化。第一轮可每类先跑 50 条 dev，再按可用量预定独立 test 的规模，例如 500 条。冻结配置后沿用现有四组，在每个罪名内报告「加入案例前后」的 MAE 差值、配对区间和命中率。比较不同罪名时同时展示各自的刑期分布和仅事实基线。
 
-### 5.2 复核参考信息的效果
+### 5.2 检验相似案例是否优于随机示例
 
-对加入参考刑期后改变预测的案件，可结合第 5.3 节检查预测是否更接近参考刑期，以及这种变化何时伴随误差下降。在新罪名的 dev 上用多个固定种子复核随机参考结果，再冻结独立 test 方案。
+盗窃正式 test 已观察到加参考案例后的小幅改善。下一轮在新罪名的独立 test 上加入第五组「事实＋1 条随机参考案例」，与「仅事实」及「事实＋1 条检索参考案例」共同配对比较。随机组和检索组使用同一参考池、相同条数、提示词和近似的参考文本长度。随机候选的选择使用预先记录的种子，并排除重复和近重复。先在 dev 检查结果对随机种子的敏感性，再冻结正式方案。以「检索组 − 随机组」的 MAE 差值衡量相似度排序额外带来的收益。
 
 ### 5.3 逐案解释改善和退步
 

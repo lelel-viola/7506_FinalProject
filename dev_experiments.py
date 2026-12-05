@@ -9,7 +9,7 @@ import random
 import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-from pilot20 import build_request, encoded, execute, file_hash, parse_prediction, read_json, read_rows, save, sha
+from pilot20 import QWEN_MODEL, build_request, encoded, execute, file_hash, model_api, parse_prediction, read_json, read_rows, save, sha
 from prepare_cail import normalized
 
 PROMPTS = {
@@ -179,6 +179,8 @@ def prepare(args):
         'sample_size':args.n,'case_ids':ids,'seed':args.seed,'model':args.model,'groups':groups,
         'retrievals':args.retrievals,'ks':args.ks,'prompts':{p:PROMPTS[p] for p in args.prompts},
         'near_threshold':args.near_threshold,'min_similarity':args.min_similarity,'no_web_tools':True}
+    if args.model == QWEN_MODEL:
+        config['endpoint'] = model_api(args.model)[0]
     output.mkdir(parents=True,exist_ok=True)
     if (output/'manifest.json').exists():
         manifest = read_json(output/'manifest.json')

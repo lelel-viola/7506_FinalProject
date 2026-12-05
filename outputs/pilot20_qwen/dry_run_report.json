@@ -1,0 +1,1 @@
+{"api_calls": 0, "cases": 20, "exactly_two_references_per_case": true, "passed": true, "query_label_whitelist_only_articles": true, "query_truth_noninterference_80_requests": true, "requests": 80, "same_cases_in_all_groups": true, "seed": 42, "source_files_unchanged": true, "test_files_read": false}

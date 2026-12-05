@@ -1,0 +1,1 @@
+{"attempts": [{"error": "Remote end closed connection without response", "seconds": 63.1409478187561, "started_unix": 1796313462.006198}], "case_id": "cail_f49c058f7881be78ad06b41d", "experiment": "base__fact_only", "model": "qwen3.8-flash", "pred_months": null, "request_hash": "e88044f1981682052f6b1c0f52fe3c7dd6d10170eca7d84d286eeec07712e2dc", "status": "uncertain"}

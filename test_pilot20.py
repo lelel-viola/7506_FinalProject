@@ -175,65 +175,6 @@ class PilotTests(unittest.TestCase):
             self.assertEqual(read_json(path),successful)
             self.assertFalse(temp.exists())
 
-    def test_explicit_retry_after_tls_handshake_timeout(self):
-        with scratch() as out:
-            item = build_request({'case_id':'a','fact':'案情'},[],[],'fact_only','mock-model')
-            save(out/'manifest.json',{'requests_hash':sha([item])})
-            (out/'requests.jsonl').write_text(json.dumps(item)+'\n',encoding='utf-8')
-            path = out/'responses'/(sha(['a','mock-model','fact_only'])+'.json')
-            raw = {'choices':[{'finish_reason':'stop','message':{'content':'{"pred_months":12}'}}]}
-            handshake_error = '<urlopen error _ssl.c:993: The handshake operation timed out>'
-            with patch.dict(os.environ,{'DEEPSEEK_API_KEY':'mock-key'}), patch('urllib.request.urlopen') as call:
-                call.side_effect = TimeoutError(handshake_error)
-                with self.assertRaises(SystemExit):
-                    execute(out,1,60,0,expected_requests=1)
-                failed = read_json(path)
-                self.assertEqual(failed['status'],'uncertain')
-                with self.assertRaisesRegex(SystemExit,'Use --retry-failed'):
-                    execute(out,1,60,0,expected_requests=1)
-
-                ambiguous = {**failed,'attempts':[{'error':'The read operation timed out'}]}
-                save(path,ambiguous)
-                with self.assertRaisesRegex(SystemExit,'no automatic resend'):
-                    execute(out,1,60,0,retry_failed=True,expected_requests=1)
-                self.assertEqual(call.call_count,1)
-
-                save(path,failed)
-                call.side_effect = None
-                call.return_value.__enter__.return_value.read.return_value = json.dumps(raw).encode()
-                execute(out,1,60,0,retry_failed=True,expected_requests=1)
-                self.assertEqual(call.call_count,2)
-            completed = read_json(path)
-            self.assertEqual(completed['status'],'success')
-            self.assertEqual(len(completed['attempts']),2)
-            self.assertEqual(completed['attempts'][0],failed['attempts'][0])
-
-    def test_explicit_skip_preserves_uncertain_response_and_runs_next_case(self):
-        with scratch() as out:
-            items = [build_request({'case_id':str(i),'fact':'案情'},[],[],'fact_only','mock-model') for i in range(3)]
-            save(out/'manifest.json',{'requests_hash':sha(items)})
-            (out/'requests.jsonl').write_text(''.join(json.dumps(i)+'\n' for i in items),encoding='utf-8')
-            responses = out/'responses'
-            responses.mkdir()
-            for index in (0,2):
-                item = items[index]
-                identity = {key:item[key] for key in ('case_id','model','experiment','request_hash')}
-                path = responses/(sha([item['case_id'],item['model'],item['experiment']])+'.json')
-                save(path,{**identity,'status':'uncertain','pred_months':None,
-                           'attempts':[{'error':'The read operation timed out'}]})
-            skipped = responses/(sha(['0','mock-model','fact_only'])+'.json')
-            original = skipped.read_bytes()
-            raw = {'choices':[{'finish_reason':'stop','message':{'content':'{"pred_months":12}'}}]}
-            with patch.dict(os.environ,{'DEEPSEEK_API_KEY':'mock-key'}), patch('urllib.request.urlopen') as call:
-                call.return_value.__enter__.return_value.read.return_value = json.dumps(raw).encode()
-                with self.assertRaisesRegex(SystemExit,'no automatic resend'):
-                    execute(out,3,60,0,expected_requests=3,skip_uncertain_cases={'0'})
-                call.assert_called_once()
-                body = json.loads(call.call_args.args[0].data)
-                self.assertEqual(json.loads(body['messages'][1]['content'])['query']['case_id'],'1')
-            self.assertEqual(skipped.read_bytes(),original)
-            self.assertEqual(read_json(responses/(sha(['1','mock-model','fact_only'])+'.json'))['status'],'success')
-
 
 if __name__ == '__main__':
     unittest.main()

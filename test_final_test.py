@@ -56,12 +56,43 @@ class FinalTestPlanTests(unittest.TestCase):
                 call.return_value.__enter__.return_value.read.side_effect = [
                     json.dumps(response).encode() for response in (raw,wrong_model)]
                 with self.assertRaises(SystemExit):
-                    execute(out,3,60,0,expected_requests=3,expected_model=MODEL,stop_on_invalid=True)
+                    execute(out,3,60,0,expected_requests=3,expected_model=MODEL,stop_on_invalid=True,
+                            skip_invalid_predictions=True)
+                with self.assertRaises(SystemExit):
+                    execute(out,3,60,0,expected_requests=3,expected_model=MODEL,stop_on_invalid=True,
+                            skip_invalid_predictions=True)
                 self.assertEqual(call.call_count,2)
             results = {r['case_id']:r for r in (read_json(p) for p in (out/'responses').glob('*.json'))}
             self.assertEqual(results['0']['status'],'success')
             self.assertEqual(results['1']['status'],'invalid_output')
             self.assertNotIn('2',results)
+
+    def test_resume_skips_saved_invalid_prediction_and_keeps_attempt(self):
+        with scratch() as out:
+            requests = [build_request({'case_id':str(i),'fact':'案件事实'},[],[],'fact_only',MODEL)
+                        for i in range(2)]
+            jsonl(out/'requests.jsonl',requests)
+            save(out/'manifest.json',{'requests_hash':sha(requests)})
+            with patch.dict(os.environ,{'DEEPSEEK_API_KEY':'mock-key'}), patch('urllib.request.urlopen') as call:
+                read = call.return_value.__enter__.return_value.read
+                read.side_effect = [
+                    json.dumps({'model':MODEL,'choices':[{'finish_reason':'stop','message':{
+                        'content':json.dumps({'pred_months':months})}}]}).encode()
+                    for months in (144,12)
+                ]
+                with self.assertRaises(SystemExit):
+                    execute(out,2,60,0,expected_requests=2,expected_model=MODEL,stop_on_invalid=True,
+                            skip_invalid_predictions=True)
+                self.assertEqual(call.call_count,1)
+                failed_path = next((out/'responses').glob('*.json'))
+                original = failed_path.read_bytes()
+                execute(out,1,60,0,expected_requests=2,expected_model=MODEL,stop_on_invalid=True,
+                        skip_invalid_predictions=True)
+                self.assertEqual(call.call_count,2)
+            self.assertEqual(failed_path.read_bytes(),original)
+            results = {r['case_id']:r for r in (read_json(p) for p in (out/'responses').glob('*.json'))}
+            self.assertEqual(results['0']['status'],'invalid_output')
+            self.assertEqual(results['1']['status'],'success')
 
 
 if __name__ == '__main__':
