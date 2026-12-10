@@ -1,0 +1,191 @@
+{
+  "analysis_type": "post-hoc exploratory, no multiplicity correction",
+  "seed": 42,
+  "bootstrap_repeats": 5000,
+  "n": 2000,
+  "term_groups": [
+    {
+      "group": "1-6",
+      "n": 889,
+      "fact_mae": 2.143982002249719,
+      "case_mae": 2.064116985376828,
+      "delta_case_minus_fact": -0.0798650168728909,
+      "ci95_low": -0.2080989876265467,
+      "ci95_high": 0.04499437570303712,
+      "fact_over6_rate": 0.031496062992125984,
+      "case_over6_rate": 0.024746906636670417
+    },
+    {
+      "group": "7-12",
+      "n": 783,
+      "fact_mae": 2.7752234993614304,
+      "case_mae": 2.533844189016603,
+      "delta_case_minus_fact": -0.2413793103448276,
+      "ci95_low": -0.45721583652618136,
+      "ci95_high": -0.038314176245210725,
+      "fact_over6_rate": 0.05236270753512133,
+      "case_over6_rate": 0.04853128991060025
+    },
+    {
+      "group": "13-36",
+      "n": 272,
+      "fact_mae": 7.8713235294117645,
+      "case_mae": 7.522058823529412,
+      "delta_case_minus_fact": -0.3492647058823529,
+      "ci95_low": -0.9522058823529411,
+      "ci95_high": 0.23529411764705882,
+      "fact_over6_rate": 0.45588235294117646,
+      "case_over6_rate": 0.44485294117647056
+    },
+    {
+      "group": "37-60",
+      "n": 41,
+      "fact_mae": 15.463414634146341,
+      "case_mae": 16.341463414634145,
+      "delta_case_minus_fact": 0.8780487804878049,
+      "ci95_low": -0.14634146341463414,
+      "ci95_high": 2.048780487804878,
+      "fact_over6_rate": 0.8048780487804879,
+      "case_over6_rate": 0.8048780487804879
+    },
+    {
+      "group": "61-120",
+      "n": 15,
+      "fact_mae": 32.6,
+      "case_mae": 33.93333333333333,
+      "delta_case_minus_fact": 1.3333333333333333,
+      "ci95_low": -1.8666666666666667,
+      "ci95_high": 5.6,
+      "fact_over6_rate": 0.8666666666666667,
+      "case_over6_rate": 0.8
+    }
+  ],
+  "similarity_quartiles": [
+    {
+      "group": "Q1",
+      "n": 500,
+      "fact_mae": 4.118,
+      "case_mae": 3.88,
+      "delta_case_minus_fact": -0.238,
+      "ci95_low": -0.574,
+      "ci95_high": 0.082,
+      "fact_over6_rate": 0.144,
+      "case_over6_rate": 0.132,
+      "similarity_min": 0.08936257660388947,
+      "similarity_max": 0.16728384792804718
+    },
+    {
+      "group": "Q2",
+      "n": 500,
+      "fact_mae": 4.042,
+      "case_mae": 3.976,
+      "delta_case_minus_fact": -0.066,
+      "ci95_low": -0.31605,
+      "ci95_high": 0.18,
+      "fact_over6_rate": 0.138,
+      "case_over6_rate": 0.122,
+      "similarity_min": 0.16743148863315582,
+      "similarity_max": 0.2194131314754486
+    },
+    {
+      "group": "Q3",
+      "n": 500,
+      "fact_mae": 3.754,
+      "case_mae": 3.522,
+      "delta_case_minus_fact": -0.232,
+      "ci95_low": -0.52,
+      "ci95_high": 0.034,
+      "fact_over6_rate": 0.128,
+      "case_over6_rate": 0.126,
+      "similarity_min": 0.2197336107492447,
+      "similarity_max": 0.29065874218940735
+    },
+    {
+      "group": "Q4",
+      "n": 500,
+      "fact_mae": 2.772,
+      "case_mae": 2.71,
+      "delta_case_minus_fact": -0.062,
+      "ci95_low": -0.274,
+      "ci95_high": 0.162,
+      "fact_over6_rate": 0.068,
+      "case_over6_rate": 0.072,
+      "similarity_min": 0.2907770276069641,
+      "similarity_max": 0.7233983874320984
+    }
+  ],
+  "correlations": {
+    "similarity": {
+      "spearman_rho": -0.019057208716985744,
+      "unadjusted_p": 0.3943202127645886
+    },
+    "reference_truth_gap": {
+      "spearman_rho": 0.21468230870595406,
+      "unadjusted_p": 2.779631765105236e-22
+    }
+  },
+  "main_results": [
+    {
+      "group": "fact_only",
+      "mae": 3.6715,
+      "ci95_low": 3.4224875,
+      "ci95_high": 3.9290125,
+      "within3": 0.7045,
+      "within6": 0.8805
+    },
+    {
+      "group": "fact_law",
+      "mae": 3.728,
+      "ci95_low": 3.4795,
+      "ci95_high": 3.9985125,
+      "within3": 0.7065,
+      "within6": 0.8775
+    },
+    {
+      "group": "fact_cases",
+      "mae": 3.522,
+      "ci95_low": 3.2904875000000002,
+      "ci95_high": 3.7690125,
+      "within3": 0.711,
+      "within6": 0.887
+    },
+    {
+      "group": "fact_law_cases",
+      "mae": 3.5465,
+      "ci95_low": 3.297,
+      "ci95_high": 3.8080125,
+      "within3": 0.7155,
+      "within6": 0.8895
+    },
+    {
+      "group": "pool_median",
+      "mae": 5.0955,
+      "ci95_low": 4.671987499999999,
+      "ci95_high": 5.547025,
+      "within3": 0.6755,
+      "within6": 0.8425
+    },
+    {
+      "group": "retrieved_sentence",
+      "mae": 6.4925,
+      "ci95_low": 6.031475,
+      "ci95_high": 6.970049999999999,
+      "within3": 0.5535,
+      "within6": 0.749
+    }
+  ],
+  "counts": {
+    "improved": 398,
+    "worsened": 389,
+    "unchanged": 1213
+  },
+  "prediction_changed_n": 844,
+  "changed_predictions_closer_to_reference_n": 731,
+  "limitations": [
+    "CIs condition on the saved model predictions; not repeated model generations.",
+    "Reference-truth gap uses test labels for retrospective analysis only.",
+    "Associations and closer predictions do not establish anchoring or causation.",
+    "Term groups are small at the upper tail; no claim of reliable subgroup degradation.",
+    "Keyword matches are text mentions, not legally adjudicated attributes."
+  ]
+}

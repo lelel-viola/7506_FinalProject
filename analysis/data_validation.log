@@ -1,0 +1,18 @@
+19:31:41 Near check: 64/8280
+19:31:42 Near check: 1344/8280
+19:31:43 Near check: 2624/8280
+19:31:43 Near check: 3904/8280
+19:31:44 Near check: 5184/8280
+19:31:44 Near check: 6464/8280
+19:31:45 Near check: 7744/8280
+{
+  "json_readable": true,
+  "unique_ids": true,
+  "inputs_have_only_case_id_fact": true,
+  "labels_aligned": true,
+  "cross_set_id_intersection": 0,
+  "cross_set_text_hash_intersection": 0,
+  "cross_set_near_duplicate_edges": 0,
+  "references_only_in_pool": true,
+  "near_check_space": "TF-IDF fitted on bounded candidates before splitting"
+}

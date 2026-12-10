@@ -1,0 +1,3 @@
+# Additional figure dependency; core numerical dependencies are in requirements.txt.
+-r requirements.txt
+matplotlib>=3.9,<4

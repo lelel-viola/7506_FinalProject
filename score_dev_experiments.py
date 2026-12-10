@@ -8,6 +8,7 @@ import numpy as np
 
 from pilot20 import file_hash, read_json, read_rows, save, sha
 from score_pilot20 import metrics
+from scoring_paths import resolve_data
 
 
 def paired_bootstrap(a,b,truth,ids,repeats=5000,seed=42):
@@ -54,15 +55,12 @@ def comparison_pairs(groups):
     return result
 
 
-def score(output,repeats=5000,seed=42,*,split='dev',extra_comparisons=()):
+def score(output,repeats=5000,seed=42,*,split='dev',extra_comparisons=(),data=None):
     manifest = read_json(output/'manifest.json')
     expected_schema = {'dev':'dev-experiments-v1','test':'final-test-v1'}[split]
     if manifest.get('schema') != expected_schema:
         raise ValueError(f'Not a {split} experiment plan')
-    data = Path(manifest['source'])
-    for name,value in manifest['source_sha256'].items():
-        if file_hash(data/name)!=value:
-            raise ValueError('Source changed: '+name)
+    data = resolve_data(manifest, output, data)
     requests = read_rows(output/'requests.jsonl')
     assert sha(requests)==manifest['requests_hash'] and len(requests)==manifest['request_count']
     ids,groups = manifest['case_ids'],manifest['groups']
@@ -174,7 +172,8 @@ if __name__=='__main__':
     p.add_argument('--output',type=Path,default=Path('outputs/dev50'))
     p.add_argument('--bootstrap',type=int,default=5000)
     p.add_argument('--seed',type=int,default=42)
+    p.add_argument('--data',type=Path,help='Relocated data directory; frozen hashes must match')
     args = p.parse_args()
     if args.bootstrap < 100:
         p.error('Use at least 100 bootstrap resamples')
-    score(args.output,args.bootstrap,args.seed)
+    score(args.output,args.bootstrap,args.seed,data=args.data)

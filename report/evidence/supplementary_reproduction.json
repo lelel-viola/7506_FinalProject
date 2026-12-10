@@ -1,0 +1,26 @@
+{
+  "random_reference_test": {
+    "common_n": 2000,
+    "unchanged_json_results": {
+      "scores.json": true,
+      "paired_bootstrap.json": true,
+      "failures.json": true
+    }
+  },
+  "reference_term_ablation": {
+    "common_n": 2000,
+    "unchanged_json_results": {
+      "scores.json": true,
+      "paired_bootstrap.json": true,
+      "failures.json": true
+    }
+  },
+  "similar_reference_ablation": {
+    "common_n": 1999,
+    "unchanged_json_results": {
+      "scores.json": true,
+      "paired_bootstrap.json": true,
+      "failures.json": true
+    }
+  }
+}

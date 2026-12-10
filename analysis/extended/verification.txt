@@ -1,0 +1,7 @@
+Original experiment files unchanged: 9547
+Case count: 2000
+Distinct review pairs: 30
+Term and similarity partition totals: 2000 each
+Main MAEs match saved results
+All four PNG charts visually inspected
+No API calls

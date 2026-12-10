@@ -1,5 +1,34 @@
 # DASE7506：案件事实、法条与相似案例对刑期预测的影响
 
+## 离线复现与报告分析材料
+
+本仓库包含保存的实验请求、响应和评分结果；重新计算指标不需要 API Key。重新生成模型预测需要相应供应商的访问权限，结果可能受供应商模型版本变化影响。
+
+```sh
+python -m pip install -r requirements-analysis.txt
+python -m unittest discover -v
+python validate_cail.py outputs/expanded
+python reproduce_offline.py
+python analysis/extend_analysis.py
+```
+
+`reproduce_offline.py` 在临时目录重算原始 DeepSeek dev/test 指标并核对五类结果文件，不覆盖保存结果。评分入口支持 `--data outputs/expanded`，搬迁目录后仍校验冻结的源数据哈希。
+
+补充对照可分别运行（会重新写入相应评分输出）：
+
+```sh
+python score_random_reference.py --data outputs/expanded
+python reference_term_ablation.py score --data outputs/expanded
+python reference_term_ablation.py score --reference similar --data outputs/expanded
+```
+
+- [分析脚本](analysis/extend_analysis.py)、[分析结果与图表](analysis/extended/)、[案例阅读记录](analysis/CASE_REVIEW_NOTES.md) 对应报告中的误差分析。
+- [历史复现核对记录](report/evidence/) 保留报告制作时的核对结果；不代表一次新的模型生成。
+- Qwen 代码及 `outputs/dev50_qwen/`、`outputs/final_test_qwen/` 位于 [qwen-experiments 分支](https://github.com/lelel-viola/7506_FinalProject/tree/qwen-experiments)。该分支的原始评分脚本可能仍需显式的数据路径兼容修复；主分支的复现入口目前核对 DeepSeek。
+- `requirements-reproduction.txt` 记录原 macOS 核对环境的固定版本；通用分析依赖见 `requirements-analysis.txt`。
+- 从原始数据重新筛选需取得 Git LFS 中的完整 `CAIL2018_ALL_DATA.zip`；134 字节的指针文件不能代替原始压缩包。
+- `LOCAL_SETUP.md` 和部分日志记录的是先前本地整理过程，具体桌面路径和旧快照描述仅作历史记录。
+
 ## 1. 项目目标
 
 本项目以 CAIL2018 中的**单一盗窃罪名案件**为研究对象，预测刑期月数，比较案件事实之外的法条编号和相似历史案例能否改善大语言模型的预测效果。当前样本刑期范围为 1–120 月。

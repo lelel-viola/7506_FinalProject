@@ -1,0 +1,12 @@
+{
+  "dev50_qwen": {
+    "scores.json": true,
+    "paired_bootstrap.json": true,
+    "failures.json": true
+  },
+  "final_test_qwen": {
+    "scores.json": true,
+    "paired_bootstrap.json": true,
+    "failures.json": true
+  }
+}

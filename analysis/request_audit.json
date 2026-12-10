@@ -1,0 +1,7 @@
+{
+  "requests_checked": 8000,
+  "query_whitelist_passed": true,
+  "query_facts_match_saved_inputs": true,
+  "reference_fields_match_training_pool": true,
+  "limitation": "Does not prove fact text has no implicit outcome clues or pretraining contamination."
+}

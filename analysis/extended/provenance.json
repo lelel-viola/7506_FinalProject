@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "outputs/final_test/case_errors.jsonl": "e988da4046d966cc055e39f74c7e03be0a148ea49126ca92e4f0d3c759e43594",
+    "outputs/final_test/references.jsonl": "3f2416a02e244ea1702e77d06e46c36493efa5f5995cde83362d783db4ac5915",
+    "outputs/final_test/paired_bootstrap.json": "254a62d7f1463fa51b98b7fca14f76b2d37845a83b05309475e554a0896d07e5",
+    "outputs/expanded/test_inputs.jsonl": "c16c87569c87d0adfbeb5a6adde5f5cc5a4d524f99089ecec13007493aa1b958",
+    "outputs/expanded/reference_pool.jsonl": "5fc6a07ba6cbaf10886bc67444b673e985fd7dffa42e15436990ab43c9445bd4"
+  },
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "matplotlib": "3.9.2",
+  "paid_api_calls": 0
+}

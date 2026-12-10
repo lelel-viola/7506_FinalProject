@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-12-10",
+  "base_commit": "7d75834d139dfdbb3ad045e2cd85223270205d26",
+  "unit_tests_passed": 29,
+  "deepseek_offline_reproduction": {
+    "dev50_five_files_exact_match": true,
+    "final_test_five_files_exact_match": true
+  },
+  "data_validation": {
+    "cross_set_id_intersection": 0,
+    "cross_set_text_hash_intersection": 0,
+    "cross_set_near_duplicate_edges": 0
+  },
+  "extended_analysis_matches_saved": {
+    "summary.json": true,
+    "term_groups_with_ci.csv": true,
+    "similarity_quartiles.csv": true,
+    "main_results_with_baselines.csv": true,
+    "joined_case_analysis.csv": true,
+    "case_review_30.json": true
+  },
+  "comparison_note": "CSV files match byte for byte; JSON numbers use relative tolerance 1e-12 and absolute tolerance 1e-15 for platform-level floating-point differences in p-values. Original artifacts are preserved.",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit_learn": "1.8.0",
+    "matplotlib": "3.10.8"
+  },
+  "api_calls": 0,
+  "qwen_rechecked_in_this_integration": false
+}

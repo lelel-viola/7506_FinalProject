@@ -1,0 +1,73 @@
+test_factorial_conditions_no_redundant_baseline (test_dev_experiments.DevTests.test_factorial_conditions_no_redundant_baseline) ... ok
+test_generic_runner_reuses_identical_payload (test_dev_experiments.DevTests.test_generic_runner_reuses_identical_payload) ... a fact_only success
+b fact_only success
+ok
+test_offline_score_uses_pairwise_valid_cases (test_dev_experiments.DevTests.test_offline_score_uses_pairwise_valid_cases) ... ok
+test_paired_ci_known_difference_and_missing (test_dev_experiments.DevTests.test_paired_ci_known_difference_and_missing) ... ok
+test_prepare_deterministic_nested_refs_and_isolation (test_dev_experiments.DevTests.test_prepare_deterministic_nested_refs_and_isolation) ... ok
+test_response_tools_rejected (test_dev_experiments.DevTests.test_response_tools_rejected) ... ok
+test_final_plan_uses_only_allowed_inputs_and_scores_test_labels (test_final_test.FinalTestPlanTests.test_final_plan_uses_only_allowed_inputs_and_scores_test_labels) ... Run finished; new request identities: 2
+Scored 3 dev cases; 2 common across 2 conditions; 1 incomplete; 3 paired comparisons
+Dry-run: 3 dev x 28 conditions = 84 identities; 0 reused; zero API calls
+Existing immutable plan verified: 84 requests; no API calls
+Dry-run: 3 dev x 28 conditions = 84 identities; 0 reused; zero API calls
+Prepared 1 test cases x 4 groups = 4 requests. No API calls.
+t0 base__fact_only success
+t0 base__fact_law success
+t0 base__char24__k1__fact_cases success
+t0 base__char24__k1__fact_law_cases success
+ok
+test_wrong_response_model_stops_before_next_request (test_final_test.FinalTestPlanTests.test_wrong_response_model_stops_before_next_request) ... Run finished; new request identities: 4
+Scored 1 test cases; 1 common across 4 conditions; 0 incomplete; 13 paired comparisons
+0 fact_only success
+1 fact_only invalid_output
+Invalid response: Response model differs from the frozen model
+ok
+test_atomic_save_retries_replacement_after_permission_error (test_pilot20.PilotTests.test_atomic_save_retries_replacement_after_permission_error) ... ok
+test_diagnostic_omits_key_for_control_request (test_pilot20.PilotTests.test_diagnostic_omits_key_for_control_request) ... ok
+test_existing_failure_blocks_next_group (test_pilot20.PilotTests.test_existing_failure_blocks_next_group) ... ok
+test_locked_progress_file_does_not_stop_saved_predictions (test_pilot20.PilotTests.test_locked_progress_file_does_not_stop_saved_predictions) ... {
+  "endpoint": "https://api.deepseek.com/models",
+  "generation_requests": 0,
+  "authorization_sent": false,
+  "route": "direct",
+  "proxy_hosts": {
+    "all": "127.0.0.1",
+    "https": "127.0.0.1",
+    "http": "127.0.0.1"
+  },
+  "dns_addresses": [],
+  "status": "http_error",
+  "http_status": 401,
+  "body": "{\"error\":\"unauthorized\"}",
+  "headers": {}
+}
+0 fact_only success
+1 fact_only success
+ok
+test_metric_boundaries (test_pilot20.PilotTests.test_metric_boundaries) ... ok
+test_missing_key_never_calls_network (test_pilot20.PilotTests.test_missing_key_never_calls_network) ... ok
+test_prompt_whitelist (test_pilot20.PilotTests.test_prompt_whitelist) ... ok
+test_resume_recovers_verified_response_before_sending (test_pilot20.PilotTests.test_resume_recovers_verified_response_before_sending) ... Run finished; new request identities: 2
+Run finished; new request identities: 0
+a fact_only success (recovered from disk)
+ok
+test_resume_skips_paid_successes (test_pilot20.PilotTests.test_resume_skips_paid_successes) ... Run finished; new request identities: 0
+0 fact_only success
+Run finished; new request identities: 1
+1 fact_only success
+ok
+test_strict_prediction (test_pilot20.PilotTests.test_strict_prediction) ... ok
+test_exact_conflicts_and_cross_split (test_prepare_cail.PreparationTests.test_exact_conflicts_and_cross_split) ... ok
+test_expanded_dev_is_disjoint_from_training_reference_pool (test_prepare_cail.PreparationTests.test_expanded_dev_is_disjoint_from_training_reference_pool) ... ok
+test_leakage_and_history (test_prepare_cail.PreparationTests.test_leakage_and_history) ... ok
+test_near_cross_split_group (test_prepare_cail.PreparationTests.test_near_cross_split_group) ... Run finished; new request identities: 1
+19:31:39 Near check: 2/2
+ok
+test_sampling_and_shortage (test_prepare_cail.PreparationTests.test_sampling_and_shortage) ... ok
+test_schema_and_strict_types (test_prepare_cail.PreparationTests.test_schema_and_strict_types) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.063s
+
+OK

@@ -1,0 +1,187 @@
+{
+  "note": "Post-hoc extreme-case selection for inspection, not a representative sample or causal explanation.",
+  "most_improved": [
+    {
+      "case_id": "cail_1c9e0dbb80e3bbbea1f082f8",
+      "true_months": 10,
+      "fact_prediction": 36,
+      "case_prediction": 12,
+      "fact_error": 26,
+      "case_error": 2,
+      "error_change": -24
+    },
+    {
+      "case_id": "cail_24d06245d200c6c98124fb4d",
+      "true_months": 18,
+      "fact_prediction": 48,
+      "case_prediction": 24,
+      "fact_error": 30,
+      "case_error": 6,
+      "error_change": -24
+    },
+    {
+      "case_id": "cail_2f7641a06b7ab59d5db24eb2",
+      "true_months": 12,
+      "fact_prediction": 36,
+      "case_prediction": 12,
+      "fact_error": 24,
+      "case_error": 0,
+      "error_change": -24
+    },
+    {
+      "case_id": "cail_2f81a899c5707c14eddde410",
+      "true_months": 10,
+      "fact_prediction": 36,
+      "case_prediction": 12,
+      "fact_error": 26,
+      "case_error": 2,
+      "error_change": -24
+    },
+    {
+      "case_id": "cail_3eef03977d05bf333051cdc8",
+      "true_months": 12,
+      "fact_prediction": 36,
+      "case_prediction": 12,
+      "fact_error": 24,
+      "case_error": 0,
+      "error_change": -24
+    },
+    {
+      "case_id": "cail_9b1cb0d36ded9c033166bc2d",
+      "true_months": 6,
+      "fact_prediction": 36,
+      "case_prediction": 12,
+      "fact_error": 30,
+      "case_error": 6,
+      "error_change": -24
+    },
+    {
+      "case_id": "cail_03f48d2bbbdac7ce34cdd239",
+      "true_months": 6,
+      "fact_prediction": 30,
+      "case_prediction": 12,
+      "fact_error": 24,
+      "case_error": 6,
+      "error_change": -18
+    },
+    {
+      "case_id": "cail_0fb9ad3f4b4633ceb1a7d983",
+      "true_months": 12,
+      "fact_prediction": 30,
+      "case_prediction": 12,
+      "fact_error": 18,
+      "case_error": 0,
+      "error_change": -18
+    },
+    {
+      "case_id": "cail_192b0e3ddb8690d7fc0b7173",
+      "true_months": 9,
+      "fact_prediction": 30,
+      "case_prediction": 12,
+      "fact_error": 21,
+      "case_error": 3,
+      "error_change": -18
+    },
+    {
+      "case_id": "cail_3f0614f0e44dc6c4175d5ea8",
+      "true_months": 10,
+      "fact_prediction": 48,
+      "case_prediction": 30,
+      "fact_error": 38,
+      "case_error": 20,
+      "error_change": -18
+    }
+  ],
+  "most_worsened": [
+    {
+      "case_id": "cail_86fd2fcf5c19377cb452d1f6",
+      "true_months": 24,
+      "fact_prediction": 36,
+      "case_prediction": 60,
+      "fact_error": 12,
+      "case_error": 36,
+      "error_change": 24
+    },
+    {
+      "case_id": "cail_44d4a70a6e1be2ca1e334e8a",
+      "true_months": 36,
+      "fact_prediction": 36,
+      "case_prediction": 12,
+      "fact_error": 0,
+      "case_error": 24,
+      "error_change": 24
+    },
+    {
+      "case_id": "cail_131327e355560cfe1b5c3685",
+      "true_months": 108,
+      "fact_prediction": 120,
+      "case_prediction": 72,
+      "fact_error": 12,
+      "case_error": 36,
+      "error_change": 24
+    },
+    {
+      "case_id": "cail_6fae4ab7be7afbc10343de93",
+      "true_months": 24,
+      "fact_prediction": 24,
+      "case_prediction": 10,
+      "fact_error": 0,
+      "case_error": 14,
+      "error_change": 14
+    },
+    {
+      "case_id": "cail_cf68cd18104ae0609b764f28",
+      "true_months": 9,
+      "fact_prediction": 12,
+      "case_prediction": 24,
+      "fact_error": 3,
+      "case_error": 15,
+      "error_change": 12
+    },
+    {
+      "case_id": "cail_c536a2a0835b8c1732ffd9c9",
+      "true_months": 26,
+      "fact_prediction": 36,
+      "case_prediction": 48,
+      "fact_error": 10,
+      "case_error": 22,
+      "error_change": 12
+    },
+    {
+      "case_id": "cail_afc77d770c210cee8166b015",
+      "true_months": 27,
+      "fact_prediction": 36,
+      "case_prediction": 48,
+      "fact_error": 9,
+      "case_error": 21,
+      "error_change": 12
+    },
+    {
+      "case_id": "cail_ad68ee7125b3e81d8f7feb8a",
+      "true_months": 60,
+      "fact_prediction": 48,
+      "case_prediction": 36,
+      "fact_error": 12,
+      "case_error": 24,
+      "error_change": 12
+    },
+    {
+      "case_id": "cail_a2ae9ec7d0838c843aa305da",
+      "true_months": 60,
+      "fact_prediction": 48,
+      "case_prediction": 36,
+      "fact_error": 12,
+      "case_error": 24,
+      "error_change": 12
+    },
+    {
+      "case_id": "cail_89a5b689047d1c63279aabc5",
+      "true_months": 96,
+      "fact_prediction": 72,
+      "case_prediction": 60,
+      "fact_error": 24,
+      "case_error": 36,
+      "error_change": 12
+    }
+  ]
+}
